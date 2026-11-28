@@ -1,0 +1,104 @@
+/* ============================================
+   Bài 03: Trang giới thiệu Di sản Vịnh Hạ Long
+   Môn CSE122 - HTML5 & CSS3 cơ bản
+   ============================================ */
+
+/* Khai báo biến màu sắc dùng chung cho toàn trang */
+:root {
+    --mau-xanh-nhat: #7ec8e3;   /* Xanh biển nhạt - đầu dải nền trang */
+    --mau-xanh-bien: #0a5c8a;   /* Xanh biển đậm - cuối dải nền trang */
+    --mau-xanh-dam: #0b3d5c;    /* Xanh đậm - tiêu đề, Sapo, chữ cái đầu */
+    --mau-trang: #FFFFFF;       /* Trắng - chữ Sapo */
+    --mau-nen-khung: rgba(255, 255, 255, 0.95); /* Trắng mờ - nền khung bài */
+}
+
+/* Áp dụng box-sizing cho mọi phần tử để tính kích thước chính xác */
+* {
+    box-sizing: border-box;
+}
+
+/* Nền toàn trang chuyển sắc biển, căn giữa khối bài viết */
+body {
+    margin: 0;
+    padding: 32px 12px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    font-family: "Times New Roman", Times, serif;
+    background: linear-gradient(180deg, var(--mau-xanh-nhat), var(--mau-xanh-bien));
+}
+
+/* Khung bài viết: thẻ trắng bo góc, đổ bóng sâu */
+.bai-viet {
+    width: 820px;
+    max-width: 100%;
+    padding: 28px;
+    background: var(--mau-nen-khung);
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Giữ khung bao trọn ảnh nổi bên trong (clearfix) */
+.bai-viet::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* Tiêu đề bài viết: căn giữa, màu xanh biển đậm */
+.bai-viet h1 {
+    margin: 0 0 18px;
+    font-size: 26px;
+    text-align: center;
+    color: var(--mau-xanh-dam);
+}
+
+/* Đoạn dẫn nhập (Sapo): hộp nền xanh đậm, chữ trắng in nghiêng */
+.sapo {
+    margin: 0 0 18px;
+    padding: 14px 18px;
+    background: var(--mau-xanh-dam);
+    color: var(--mau-trang);
+    font-style: italic;
+    border-radius: 6px;
+    line-height: 1.6;
+}
+
+/* Hai đoạn thân bài căn đều hai bên */
+.than-bai {
+    text-align: justify;
+    line-height: 1.6;
+}
+
+/* Chữ cái đầu mỗi đoạn thân bài phóng to kiểu báo chí (Drop Cap) */
+.than-bai::first-letter {
+    float: left;
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--mau-xanh-dam);
+    line-height: 0.85;
+    padding: 0.1rem 0.4rem 0 0;
+}
+
+/* Ảnh Vịnh Hạ Long: chèn nổi bên phải, bo góc nhẹ */
+.anh-noi {
+    float: right;
+    width: 280px;
+    margin: 4px 0 12px 18px;
+    border-radius: 8px;
+}
+
+/* Thích ứng màn hình nhỏ: ảnh bỏ nổi, trải ngang trên đoạn văn */
+@media (max-width: 640px) {
+    .bai-viet {
+        padding: 20px;
+    }
+
+    .anh-noi {
+        float: none;
+        display: block;
+        width: 100%;
+        margin: 0 0 16px;
+    }
+}

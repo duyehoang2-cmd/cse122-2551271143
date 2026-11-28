@@ -1,0 +1,73 @@
+/* ============================================
+   Bài 01: Trang thơ "Bốn mùa"
+   Môn CSE122 - HTML5 & CSS3 cơ bản
+   ============================================ */
+
+/* Khai báo biến màu sắc dùng chung cho toàn trang */
+:root {
+    --mau-nen-khung: #FFFDE7;   /* Vàng nhạt - nền khung bài thơ */
+    --mau-vien-khung: #9E9E9E;  /* Xám - viền khung bài thơ */
+    --mau-do: #D40000;          /* Đỏ đậm - tiêu đề và khổ thơ 2 */
+    --mau-hong: #FFD9E6;        /* Hồng phấn - dải nền tiêu đề */
+    --mau-xanh: #0033CC;        /* Xanh dương - khổ thơ 1, 3 và đường kẻ */
+}
+
+/* Áp dụng box-sizing cho mọi phần tử để tính kích thước chính xác */
+* {
+    box-sizing: border-box;
+}
+
+/* Căn giữa khung bài thơ trên màn hình bằng Flexbox */
+body {
+    display: flex;
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    align-items: center;     /* Căn giữa theo chiều dọc */
+    min-height: 100vh;
+    margin: 0;
+    font-family: "Times New Roman", Times, serif;
+    background-color: #FFFFFF;
+}
+
+/* Khung bao bài thơ */
+.khung-tho {
+    width: 640px;
+    padding: 24px;
+    background-color: var(--mau-nen-khung);
+    border: 1px solid var(--mau-vien-khung);
+    text-align: center;
+}
+
+/* Tiêu đề bài thơ: in hoa, đậm, trên dải nền hồng phấn */
+.khung-tho h1 {
+    font-size: 26px;
+    font-weight: bold;
+    color: var(--mau-do);
+    background-color: var(--mau-hong);
+    padding: 6px 0;
+    margin: 0 0 20px;
+}
+
+/* Định dạng chung cho cả 3 khổ thơ: in nghiêng, căn giữa */
+.khung-tho p {
+    font-style: italic;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* Khổ thơ 1 và 3: chữ màu xanh dương */
+.kho-xanh {
+    color: var(--mau-xanh);
+}
+
+/* Khổ thơ 2: chữ màu đỏ */
+.kho-do {
+    color: var(--mau-do);
+}
+
+/* Đường kẻ phân cách giữa các khổ thơ */
+.khung-tho hr {
+    width: 55%;
+    border: none;
+    border-top: 1px solid var(--mau-xanh);
+    margin: 16px auto; /* Căn giữa đường kẻ */
+}

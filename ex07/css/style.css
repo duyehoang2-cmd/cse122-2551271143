@@ -1,0 +1,106 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 0;
+  background: #eceff1;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000000;
+}
+
+.khung-km {
+  width: 860px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* Dải tiêu đề chính */
+header {
+  background: #C8102E;
+  color: #FFFFFF;
+  padding: 14px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Dải tiêu đề phụ */
+.dai-phu {
+  background: #FBE3E8;
+  color: #C8102E;
+  font-weight: 700;
+  padding: 7px;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* Phần thân: 2 cột, vạch phân cách dọc ở giữa (1fr 1px 1fr) */
+.than {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  grid-template-rows: auto auto;
+  padding: 20px 20px 24px;
+  min-height: 470px;
+}
+
+.cot-trai {
+  grid-column: 3;
+  grid-row: 1;
+  position: relative;
+  padding: 0 0 0 20px;
+  min-height: 270px;
+}
+
+/* Vạch phân cách dọc */
+.than::before {
+  content: "";
+  grid-column: 2;
+  grid-row: 1;
+  background: #dddddd;
+}
+
+.cot-phai {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  padding: 0 20px 0 10px;
+  margin-top: 20px;
+}
+
+/* Ảnh nổi góc phải */
+.cot-trai img {
+  float: right;
+  width: 167px;
+  height: auto;
+  margin: 0 0 8px 12px;
+}
+
+h2 {
+  margin: 0 0 6px;
+  color: #C8102E;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+h2::before {
+  content: "\25A1\00a0"; /* ô vuông nhỏ □ */
+  font-size: 10px;
+}
+
+.cot-trai h2:not(:first-of-type) {
+  margin-top: 14px;
+}
+
+ul {
+  margin: 0 0 8px;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+li {
+  margin: 0;
+}

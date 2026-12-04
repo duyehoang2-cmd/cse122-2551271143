@@ -1,0 +1,61 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Khung thư viện */
+.thu-vien {
+  width: 1000px;
+  margin: 0 auto;
+  padding: 30px 16px 32px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 26px;
+  color: #FFFFFF;
+}
+
+.mo-ta {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* Lưới 6 ảnh: 3 cột bằng nhau */
+.luoi-anh {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Khung từng ảnh: bỏ lề 40px mặc định của figure */
+figure {
+  margin: 0;
+  background: #1e293b;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Ảnh cùng cao 170px, cắt đều không méo */
+figure img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+figcaption {
+  padding: 10px 12px;
+  font-size: 13px;
+  color: #e2e8f0;
+}

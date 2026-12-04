@@ -1,0 +1,141 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 0;
+  background: #eef3fa;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1e293b;
+}
+
+/* Khung thẻ Form */
+.the-form {
+  width: 660px;
+  margin: 0 auto;
+  background: #FFFFFF;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Đầu thẻ Form */
+header {
+  padding: 20px 26px;
+  background: #0f766e;
+  color: #FFFFFF;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+header p {
+  margin: 0;
+  font-size: 14px;
+}
+
+form {
+  padding: 24px 26px 26px;
+}
+
+/* Hàng 2 cột */
+.dong-2-cot {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.truong {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: #1e293b;
+  background: #FFFFFF;
+  border: 1px solid #dbe3ee;
+  border-radius: 6px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Hộp kiểm */
+.dong-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.dong-checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: #0f766e;
+}
+
+.dong-checkbox label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+/* Nút bấm */
+.nut {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  padding: 12px 22px;
+  font-family: inherit;
+  font-size: 15px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.nut-gui {
+  background: #0f766e;
+  color: #FFFFFF;
+}
+
+.nut-gui:hover {
+  background: #0b5f59;
+}
+
+.nut-nhap-lai {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.nut-nhap-lai:hover {
+  background: #d3dbe7;
+}

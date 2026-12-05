@@ -1,0 +1,89 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 30px 16px;
+  background: #fffdf9;
+  color: #222222;
+  font-family: "Times New Roman", Times, "Noto Serif", serif;
+}
+
+.trang {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+/* Tiêu đề chính 2 dòng */
+h1 {
+  margin: 0 0 14px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #E65100;
+}
+
+h1 span {
+  display: block;
+  font-size: 0.6em;
+  font-weight: 400;
+}
+
+/* Khung bài báo: 2 cột tỉ lệ 2fr : 1fr */
+.cot-bai {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cot-bai p {
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: justify;
+}
+
+/* Chữ cái đầu rơi: chỉ đoạn văn đầu tiên */
+.cot-bai p:first-of-type::first-letter {
+  float: left;
+  margin: 4px 8px 0 0;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 0.85;
+  color: #E65100;
+}
+
+.cot-phai img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Hộp phụ Hương vị miền Nam */
+aside {
+  margin-top: 20px;
+  padding: 16px 20px 14px;
+  background: #f4fbf4;
+  border: 2px solid #2E7D32;
+  border-radius: 8px;
+}
+
+aside h2 {
+  margin: 0 0 10px;
+  font-size: 16px;
+  font-style: italic;
+  color: #2E7D32;
+}
+
+/* Danh sách chia 2 cột */
+aside ul {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 40px;
+  font-size: 14px;
+  line-height: 1.9;
+}

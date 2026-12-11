@@ -1,0 +1,155 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222222;
+  background: #FFFFFF;
+}
+.trang {
+  display: grid;
+  grid-template-columns: 200px 1fr 180px;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "banner banner banner"
+    "menu   main   qc";
+  min-height: 100vh;
+  background: #FFFFFF url("../images/Nen6.gif");
+}
+.banner {
+  grid-area: banner;
+  display: flex;
+  align-items: center;
+  height: 96px;
+  background: #FFFFFF url("../images/Nen_banner.jpg") no-repeat left center;
+  border-bottom: 3px solid #C62828;
+}
+
+.banner img {
+  display: block;
+  width: 96px;
+  height: 96px;
+}
+
+.chi-doc-may {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.menu {
+  grid-area: menu;
+  background: linear-gradient(180deg, #C62828, #8E0000);
+}
+
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.menu a {
+  display: block;
+  padding: 13px 14px;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.main {
+  grid-area: main;
+  padding: 20px 24px;
+}
+
+.main h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #C62828;
+}
+
+.thanh-bai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 16px;
+  padding: 9px 14px;
+  list-style: none;
+  background: #ffe082;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.thanh-bai li::before {
+  content: "\2022";
+  margin-right: 6px;
+}
+
+.noi-dung {
+  padding: 18px;
+  background: #FFFFFF;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.noi-dung p {
+  margin: 0 0 14px;
+}
+
+.noi-dung .giua {
+  margin: 0;
+  text-align: center;
+  line-height: 1.5;
+}
+.qc {
+  grid-area: qc;
+  padding: 20px 14px;
+}
+
+.qc img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 14px;
+}
+@media (max-width: 768px) {
+  .trang {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    align-content: start;
+    grid-template-areas:
+      "banner"
+      "menu"
+      "main"
+      "qc";
+  }
+
+  .qc {
+    display: flex;
+    gap: 10px;
+  }
+
+  .qc {
+    justify-content: center;
+  }
+
+  .qc img {
+    margin: 0;
+  }
+}

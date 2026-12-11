@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phòng thí nghiệm hiệu ứng ảnh</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="song" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="turbulence" baseFrequency="0.01 0.04" numOctaves="1" seed="2" result="nhieu">
+        <animate attributeName="baseFrequency" dur="4s" values="0.01 0.04;0.02 0.07;0.01 0.04" repeatCount="indefinite"/>
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </svg>
+
+  <main class="trang">
+    <div class="khung-anh">
+      <img id="anh" class="hu-gray" src="images/hoahong.gif" alt="Hoa hồng">
+      <p class="chu-nghe-thuat">Special For You</p>
+    </div>
+
+    <div class="thanh-nut" id="thanh-nut" role="group" aria-label="Chọn hiệu ứng ảnh">
+      <button type="button" class="active" aria-pressed="true" data-hu="hu-gray">Gray</button>
+      <button type="button" aria-pressed="false" data-hu="hu-xray">Xray</button>
+      <button type="button" aria-pressed="false" data-hu="hu-invert">Invert</button>
+      <button type="button" aria-pressed="false" data-hu="hu-fliph">FlipH</button>
+      <button type="button" aria-pressed="false" data-hu="hu-flipv">FlipV</button>
+      <button type="button" aria-pressed="false" data-hu="hu-glow">Glow</button>
+      <button type="button" aria-pressed="false" data-hu="hu-shadow">Shadow</button>
+      <button type="button" aria-pressed="false" data-hu="hu-bold-shadow">Bold Shadow</button>
+      <button type="button" aria-pressed="false" data-hu="hu-dropshadow">DropShadow</button>
+      <button type="button" aria-pressed="false" data-hu="hu-blur">Blur</button>
+      <button type="button" aria-pressed="false" data-hu="hu-wave">Wave</button>
+      <button type="button" aria-pressed="false" data-hu="hu-mask">Mask</button>
+      <button type="button" aria-pressed="false" data-hu="hu-alpha">Alpha</button>
+    </div>
+  </main>
+
+  <script>
+    var anh = document.getElementById("anh");
+    var thanhNut = document.getElementById("thanh-nut");
+    var cacNut = thanhNut.querySelectorAll("button");
+
+    thanhNut.addEventListener("click", function (e) {
+      var nut = e.target.closest("button");
+      if (!nut) return;
+      cacNut.forEach(function (n) {
+        n.classList.remove("active");
+        n.setAttribute("aria-pressed", "false");
+      });
+      nut.classList.add("active");
+      nut.setAttribute("aria-pressed", "true");
+      // Đổi hiệu ứng ảnh
+      anh.className = nut.getAttribute("data-hu");
+    });
+  </script>
+</body>
+</html>

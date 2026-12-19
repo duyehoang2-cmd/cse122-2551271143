@@ -1,0 +1,163 @@
+:root {
+  --nen-trang: #0b1220;
+  --nen-may: #111827;
+  --nen-man-hinh: #022c22;
+  --chu-man-hinh: #4ade80;
+  --nen-so: #25313f;
+  --nen-phep: #0d6efd;
+  --nen-xoa: #dc2626;
+  --nen-bang: #16a34a;
+  --chu-nut: #ffffff;
+  --font-may: "Courier New", Consolas, Menlo, monospace;
+  --khoang-cach: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--nen-trang);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+main {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Vỏ máy tính */
+.may-tinh {
+  width: 320px;
+  max-width: 100%;
+  padding: 18px;
+  background: var(--nen-may);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Màn hình hiển thị */
+.man-hinh {
+  min-height: 96px;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--nen-man-hinh);
+  color: var(--chu-man-hinh);
+  font-family: var(--font-may);
+  text-align: right;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.phep-tinh {
+  min-height: 22px;
+  font-size: 16px;
+  line-height: 22px;
+  opacity: 0.8;
+  display: flex;
+  justify-content: flex-end; /* biểu thức dài thì giữ phần cuối */
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ket-qua {
+  margin-top: 6px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 44px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bàn phím lưới 4 cột x 5 hàng */
+.ban-phim {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--khoang-cach);
+}
+
+.nut {
+  height: 56px;
+  font-family: inherit;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--chu-nut);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+}
+
+.nut:hover {
+  filter: brightness(1.15);
+}
+
+.nut:active {
+  transform: scale(0.95);
+}
+
+.nut:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+
+.nut-so {
+  background: var(--nen-so);
+}
+
+.nut-khong {
+  grid-column: span 2;
+}
+
+.nut-phep {
+  background: var(--nen-phep);
+}
+
+.nut-xoa {
+  background: var(--nen-xoa);
+}
+
+.nut-bang {
+  background: var(--nen-bang);
+}
+
+@media (max-width: 360px) {
+  .may-tinh {
+    padding: 14px;
+  }
+
+  .nut {
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .ket-qua {
+    font-size: 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nut {
+    transition: none;
+  }
+}

@@ -1,0 +1,195 @@
+/* ===== Biến màu dùng chung ===== */
+:root {
+  --mau-do: #C62828;
+  --mau-xanh: #1565C0;
+  --mau-chu: #222222;
+  --mau-trang: #FFFFFF;
+  --mau-vien: #cccccc;
+  --mau-nut: #546e7a;
+  --mau-nut-dam: #455a64;
+  --font-lich: "Times New Roman", Times, "Noto Serif", serif;
+  --font-ui: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Nền trang: ảnh nền lặp Nen.gif (có màu trắng dự phòng) */
+body {
+  margin: 0;
+  padding: 40px 16px;
+  background-color: var(--mau-trang);
+  background-image: url("../images/Nen.gif");
+  background-repeat: repeat;
+  font-family: var(--font-lich);
+  color: var(--mau-chu);
+}
+
+/* Chỉ hiện với trình đọc màn hình */
+.chi-doc-may {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ===== Khung chính: 420px, co lại trên màn hình nhỏ ===== */
+.khung-bai {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 24px 22px 26px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Tờ lịch bloc ===== */
+.to-lich {
+  padding: 26px 10px 22px;
+  background: var(--mau-trang);
+  border: 1px solid var(--mau-vien);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.to-lich .nam {
+  font-size: 14px;
+  color: var(--mau-do);
+}
+
+.to-lich .thang {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mau-xanh);
+}
+
+.to-lich .ngay {
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--mau-do);
+}
+
+.to-lich .thu {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--mau-xanh);
+}
+
+/* ===== Dòng lời chào ===== */
+.khung-bai .chao {
+  margin: 16px 0;
+  text-align: center;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--mau-do);
+}
+
+.khung-bai .loi {
+  margin: -8px 0 12px;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--mau-do);
+}
+
+/* ===== Biểu mẫu tra cứu ===== */
+.form-lich {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 12px;
+  border: 2px solid var(--mau-xanh);
+  border-radius: 8px;
+  font-family: var(--font-ui);
+}
+
+.form-lich .o-nhap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.form-lich .o-nhap label {
+  font-size: 15px;
+  color: var(--mau-chu);
+}
+
+.form-lich .o-nhap input {
+  width: 70px;
+  padding: 5px 4px;
+  text-align: center;
+  font-family: inherit;
+  font-size: 15px;
+  border: 1px solid var(--mau-vien);
+  border-radius: 4px;
+}
+
+.form-lich .o-nhap input:focus {
+  outline: 2px solid var(--mau-xanh);
+  outline-offset: 1px;
+}
+
+.form-lich .o-nhap input[aria-invalid="true"] {
+  border-color: var(--mau-do);
+}
+
+.form-lich .nut-in-lich {
+  padding: 10px 14px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--mau-trang);
+  background: var(--mau-nut);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.form-lich .nut-in-lich:hover {
+  background: var(--mau-nut-dam);
+}
+
+.form-lich .nut-in-lich:focus-visible {
+  outline: 3px solid var(--mau-xanh);
+  outline-offset: 2px;
+}
+
+/* ===== Màn hình hẹp: ba ô nhập cùng một hàng, nút xuống hàng dưới ===== */
+@media (max-width: 480px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .khung-bai {
+    padding: 18px 14px 20px;
+  }
+
+  .to-lich .ngay {
+    font-size: 44px;
+  }
+
+  .form-lich {
+    flex-wrap: wrap;
+    padding: 12px 10px;
+  }
+
+  .form-lich .o-nhap {
+    flex: 1 1 28%;
+    min-width: 0;
+  }
+
+  .form-lich .o-nhap input {
+    width: 100%;
+  }
+
+  .form-lich .nut-in-lich {
+    flex: 1 1 100%;
+  }
+}

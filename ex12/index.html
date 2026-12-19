@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ứng dụng in lịch tờ theo Ngày – Tháng – Năm, hiển thị thứ trong tuần và lời chào theo buổi.">
+  <title>In lịch tờ theo Ngày – Tháng – Năm</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="khung-bai">
+    <h1 class="chi-doc-may">In lịch tờ theo Ngày – Tháng – Năm</h1>
+
+    <!-- Tờ lịch bloc: 4 thẻ div con, JS cập nhật nội dung -->
+    <section class="to-lich" id="ket-qua" aria-live="polite" aria-label="Tờ lịch">
+      <div class="nam" id="nam"></div>
+      <div class="thang" id="thang"></div>
+      <div class="ngay" id="ngay"></div>
+      <div class="thu" id="thu"></div>
+    </section>
+
+    <p class="chao" id="loi-chao"></p>
+    <p class="loi" id="loi" role="alert" hidden></p>
+
+    <!-- Biểu mẫu tra cứu: submit được JS xử lý, không tải lại trang -->
+    <form class="form-lich" id="form-lich" aria-label="Tra cứu lịch theo ngày tháng năm" novalidate>
+      <div class="o-nhap">
+        <label for="o-ngay">Ngày</label>
+        <input type="number" id="o-ngay" name="ngay" min="1" max="31" step="1" inputmode="numeric" autocomplete="off" required aria-describedby="loi">
+      </div>
+      <div class="o-nhap">
+        <label for="o-thang">Tháng</label>
+        <input type="number" id="o-thang" name="thang" min="1" max="12" step="1" inputmode="numeric" autocomplete="off" required aria-describedby="loi">
+      </div>
+      <div class="o-nhap">
+        <label for="o-nam">Năm</label>
+        <input type="number" id="o-nam" name="nam" min="1" max="9999" step="1" inputmode="numeric" autocomplete="off" required aria-describedby="loi">
+      </div>
+      <button type="submit" class="nut-in-lich">In lịch</button>
+    </form>
+  </main>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -3,7 +3,6 @@
 - Sinh viên: _(Hoàng Thị Thu Duyên)_ — Mã sinh viên: 2551271143 — Lớp: _(67ANM2)_
 - Môn: CSE122 — Lập trình Web
 
-![Demo Bảng kết quả học tập](../docs/ex29-demo.png)
 
 ## Mô tả
 

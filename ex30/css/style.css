@@ -1,0 +1,62 @@
+/* Biến màu dùng chung */
+:root {
+  color-scheme: light dark;
+  --page-bg: #f5f6f8;
+  --card-bg: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #0f172a;
+    --card-bg: #1f2937;
+  }
+}
+
+body {
+  background-color: var(--page-bg);
+}
+
+.sidebar {
+  width: 230px;
+  /* .bg-inverse đảo màu ở dark mode nên cố định nền tối */
+  background-color: #17191c;
+}
+
+.card {
+  background-color: var(--card-bg);
+}
+
+.card-header.bg-white,
+.list-group-item {
+  gap: 0.5rem;
+  background-color: var(--card-bg);
+}
+
+.progress {
+  --bs-progress-height: 6px;
+}
+
+main {
+  min-width: 0;
+}
+
+header {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Điện thoại: thanh bên nằm trên nội dung */
+@media (max-width: 767.98px) {
+  .row.min-vh-100 {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  main.col {
+    flex: 1 0 auto;
+  }
+}

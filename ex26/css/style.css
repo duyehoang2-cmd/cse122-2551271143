@@ -1,0 +1,4 @@
+/* Thẻ biểu mẫu căn giữa trang, rộng tối đa 720px */
+.club-card {
+  max-width: 720px;
+}

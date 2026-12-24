@@ -1,0 +1,45 @@
+:root {
+  --khung-toi-da: 860px;
+  --khoang-tren: 48px;
+  --co-chu-bang: 0.9rem;
+}
+
+body {
+  min-height: 100vh;
+  padding: var(--khoang-tren) 0;
+}
+
+.container {
+  max-width: var(--khung-toi-da);
+}
+
+.table {
+  font-size: var(--co-chu-bang);
+}
+
+.table th,
+.table td {
+  white-space: nowrap;
+}
+
+.pagination .page-link {
+  cursor: pointer;
+}
+
+.pagination .page-item.disabled .page-link {
+  cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+  body {
+    padding: 16px 0;
+  }
+
+  .card-body.p-7 {
+    padding: 1rem !important;
+  }
+
+  .card-body h4 {
+    font-size: 1.1rem;
+  }
+}

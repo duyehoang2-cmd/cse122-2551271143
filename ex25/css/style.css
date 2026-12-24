@@ -1,0 +1,5 @@
+/* Ba ảnh địa danh luôn cao bằng nhau, cắt giữ tỉ lệ nhờ object-fit */
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
